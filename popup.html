@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 300px;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      padding: 20px;
+      color: white;
+    }
+    .header h1 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      letter-spacing: 0.2px;
+    }
+    .header p {
+      font-size: 11px;
+      opacity: 0.85;
+      font-weight: 400;
+    }
+
+    .body {
+      padding: 16px 20px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .toggle-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .toggle-label .title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .toggle-label .subtitle {
+      font-size: 11px;
+      color: #94a3b8;
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 24px;
+      transition: 0.25s;
+    }
+    .slider::before {
+      content: '';
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.25s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+    .switch input:checked + .slider {
+      background: #3b82f6;
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .status-pill.enabled {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+    .status-pill.disabled {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 4px 0 14px;
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      color: #475569;
+      transition: background 0.15s;
+      text-decoration: none;
+    }
+    .link-row:hover {
+      background: #f1f5f9;
+    }
+    .link-row .icon {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📝 Textfield Hover Viewer</h1>
+    <p>Expand & edit any textfield with ease</p>
+  </div>
+  <div class="body">
+    <span id="status-pill" class="status-pill enabled">Enabled</span>
+
+    <div class="toggle-row">
+      <div class="toggle-label">
+        <span class="title">Enable on this site</span>
+        <span class="subtitle" id="current-site">Loading...</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="site-toggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="divider"></div>
+
+    <a class="link-row" id="options-link" href="#">
+      <span class="icon">⚙️</span>
+      <span>Auto-show Settings</span>
+    </a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

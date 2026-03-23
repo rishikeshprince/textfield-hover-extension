@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Textfield Hover Settings</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; padding: 24px; max-width: 600px; margin: 0 auto; color: #1f2937; }
+    h2 { margin-top: 0; }
+    p { color: #4b5563; line-height: 1.5; }
+    textarea { 
+      width: 100%; 
+      height: 150px; 
+      margin-bottom: 16px; 
+      padding: 12px; 
+      border: 1px solid #d1d5db; 
+      border-radius: 8px; 
+      font-size: 14px; 
+      box-sizing: border-box;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    button { 
+      padding: 10px 20px; 
+      background: #3b82f6; 
+      color: white; 
+      border: none; 
+      border-radius: 6px; 
+      cursor: pointer; 
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    button:hover { background: #2563eb; }
+    #status { display: none; margin-left: 12px; color: #10b981; font-weight: 500; }
+    .footer { margin-top: 32px; font-size: 13px; color: #9ca3af; border-top: 1px solid #e5e7eb; padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <h2>Textfield Hover Settings</h2>
+  <p>To automatically open the elongated view immediately when you click on a textfield (without clicking the "View" button), add the website domains below.</p>
+  
+  <label for="sites"><strong>Auto-show Domains (one per line):</strong></label><br><br>
+  <textarea id="sites" placeholder="example.com&#10;gmail.com&#10;github.com"></textarea>
+  
+  <div>
+    <button id="save">Save Settings</button>
+    <span id="status">Settings saved successfully! ✔️</span>
+  </div>
+
+  <div class="footer">
+    Textfield Hover Viewer Extension.
+  </div>
+  
+  <script src="options.js"></script>
+</body>
+</html>

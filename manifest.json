@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Textfield Hover Viewer",
+  "version": "1.1",
+  "description": "Show the full content of textfields in a hovering box, with real-time editing and auto-show options.",
+  "permissions": ["storage", "activeTab", "tabs"],
+  "options_page": "options.html",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Textfield Hover Viewer"
+  },
+  "icons": {},
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["content.css"],
+      "js": ["content.js"]
+    }
+  ]
+}
